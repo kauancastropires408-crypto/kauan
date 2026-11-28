@@ -1,8 +1,5 @@
 
-
 local Players = game:GetService("Players")
-local StarterGui = game:GetService("StarterGui")
-
 local player = Players.LocalPlayer
 
 local gui = Instance.new("ScreenGui")
@@ -11,9 +8,9 @@ gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.new(0, 220, 0, 180)
-frame.Position = UDim2.new(0.5, -110, 0.5, -90)
-frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
+frame.Size = UDim2.fromOffset(240, 220)
+frame.Position = UDim2.new(0.5, -120, 0.5, -110)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 frame.Parent = gui
 
 local title = Instance.new("TextLabel")
@@ -24,53 +21,41 @@ title.TextColor3 = Color3.new(1, 1, 1)
 title.TextScaled = true
 title.Parent = frame
 
-local function criarBotao(nome, texto, posicao)
-    local botao = Instance.new("TextButton")
-    botao.Name = nome
-    botao.Size = UDim2.new(0.9, 0, 0, 35)
-    botao.Position = posicao
-    botao.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
-    botao.TextColor3 = Color3.new(1, 1, 1)
-    botao.Text = texto
-    botao.TextScaled = true
-    botao.Parent = frame
-    return botao
+local function criarBotao(nome, y)
+    local b = Instance.new("TextButton")
+    b.Name = nome
+    b.Size = UDim2.new(0.9, 0, 0, 35)
+    b.Position = UDim2.new(0.05, 0, 0, y)
+    b.BackgroundColor3 = Color3.fromRGB(65, 20, 20)
+    b.TextColor3 = Color3.new(1, 1, 1)
+    b.TextScaled = true
+    b.Text = nome
+    b.Parent = frame
+    return b
 end
 
-local velocidade = criarBotao(
-    "Velocidade",
-    "VELOCIDADE",
-    UDim2.new(0.05, 0, 0, 55)
-)
+local velocidade = criarBotao("VELOCIDADE", 50)
+local minhaBase = criarBotao("MINHA BASE", 95)
+local fechar = criarBotao("FECHAR MENU", 140)
 
-local minhaBase = criarBotao(
-    "MinhaBase",
-    "MINHA BASE",
-    UDim2.new(0.05, 0, 0, 100)
-)
-
-local fechar = criarBotao(
-    "Fechar",
-    "FECHAR MENU",
-    UDim2.new(0.05, 0, 0, 145)
-)
+local mensagem = Instance.new("TextLabel")
+mensagem.Size = UDim2.new(1, -10, 0, 25)
+mensagem.Position = UDim2.new(0, 5, 0, 185)
+mensagem.BackgroundTransparency = 1
+mensagem.TextColor3 = Color3.new(1, 1, 1)
+mensagem.TextScaled = true
+mensagem.Text = "Bem-vindo!"
+mensagem.Parent = frame
 
 minhaBase.MouseButton1Click:Connect(function()
-    StarterGui:SetCore("SendNotification", {
-        Title = "亗 ERRO 亗",
-        Text = "Sua base: Base de kzzin_xp",
-        Duration = 5
-    })
+    mensagem.Text = "Base: Base de kzzin_xp"
 end)
 
 velocidade.MouseButton1Click:Connect(function()
-    StarterGui:SetCore("SendNotification", {
-        Title = "亗 ERRO 亗",
-        Text = "Botão de velocidade selecionado",
-        Duration = 3
-    })
+    mensagem.Text = "Botao selecionado!"
 end)
 
 fechar.MouseButton1Click:Connect(function()
     gui:Destroy()
 end)
+
