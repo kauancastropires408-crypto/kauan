@@ -85,3 +85,26 @@ fechar.MouseButton1Click:Connect(function()
     marcador:Destroy()
 end)
 
+local velocidadeAtual = 16
+
+local infoVelocidade = Instance.new("TextLabel")
+infoVelocidade.Size = UDim2.new(0.9, 0, 0, 30)
+infoVelocidade.Position = UDim2.new(0.05, 0, 0, 125)
+infoVelocidade.BackgroundTransparency = 1
+infoVelocidade.TextColor3 = Color3.new(1, 1, 1)
+infoVelocidade.Text = "Velocidade: 16"
+infoVelocidade.Parent = frame
+
+local aumentar = criarBotao("+ AUMENTAR", 160)
+local diminuir = criarBotao("- DIMINUIR", 200)
+
+aumentar.MouseButton1Click:Connect(function()
+    velocidadeAtual = math.min(velocidadeAtual + 2, 100)
+    infoVelocidade.Text = "Velocidade: " .. velocidadeAtual
+end)
+
+diminuir.MouseButton1Click:Connect(function()
+    velocidadeAtual = math.max(velocidadeAtual - 2, 0)
+    infoVelocidade.Text = "Velocidade: " .. velocidadeAtual
+end)
+
