@@ -93,7 +93,7 @@ capa.MouseButton1Click:Connect(function()
     if not ferramenta and personagem then
         for _, item in ipairs(personagem:GetChildren()) do
             if item:IsA("Tool") and
-                string.find(string.lower(item.Name), "capa de invisibilidade", 1, true) then
+                string.find(string.lower(item.Name), ""manta de invisibilidade"", 1, true) then
                 ferramenta = item
                 break
             end
