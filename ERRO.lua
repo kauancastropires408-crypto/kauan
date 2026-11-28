@@ -77,3 +77,9 @@ local UserInputService = game:GetService("UserInputService")
 
 frame.Active = true
 frame.Draggable = true
+if not game:IsLoaded() then game.Loaded:Wait() end
+
+cloneref = cloneref or function(o) return o end
+local getupvalues = (debug and debug.getupvalues) or getupvalues
+local getprotos = (debug and debug.getprotos) or getprotos
+if not getupvalues then return end
