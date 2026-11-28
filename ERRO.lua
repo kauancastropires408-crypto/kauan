@@ -1,5 +1,7 @@
 
 local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
 local player = Players.LocalPlayer
 
 local gui = Instance.new("ScreenGui")
@@ -19,7 +21,7 @@ local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0, 50)
 title.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
 title.Text = "亗 ERRO 亗"
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextColor3 = Color3.new(1, 1, 1)
 title.TextSize = 32
 title.Font = Enum.Font.GothamBold
 title.Parent = frame
@@ -38,7 +40,7 @@ local function criarBotao(nome, y)
 end
 
 local minhaBase = criarBotao("MINHA BASE", 60)
-local capa = criarBotao("MANTA DE INVISIBILIDADE", 105)
+local pulo = criarBotao("PULO INFINITO: OFF", 105)
 local aumentar = criarBotao("+ AUMENTAR", 150)
 local diminuir = criarBotao("- DIMINUIR", 195)
 local resetar = criarBotao("RESET", 240)
@@ -72,40 +74,31 @@ resetar.MouseButton1Click:Connect(function()
     mensagem.Text = "Velocidade: 16"
 end)
 
--- MANTA DE INVISIBILIDADE
-capa.MouseButton1Click:Connect(function()
-    local mochila = player:FindFirstChildOfClass("Backpack")
-    local personagem = player.Character
-    local ferramenta
+-- PULO INFINITO
+local puloAtivo = false
 
-    if mochila then
-        for _, item in ipairs(mochila:GetChildren()) do
-            if item:IsA("Tool") and
-                string.find(string.lower(item.Name), "manta de invisibilidade", 1, true) then
-                ferramenta = item
-                break
-            end
-        end
-    end
+pulo.MouseButton1Click:Connect(function()
+    puloAtivo = not puloAtivo
 
-    if not ferramenta and personagem then
-        for _, item in ipairs(personagem:GetChildren()) do
-            if item:IsA("Tool") and
-                string.find(string.lower(item.Name), "manta de invisibilidade", 1, true) then
-                ferramenta = item
-                break
-            end
-        end
-    end
-
-    if ferramenta and personagem then
-        local humanoid = personagem:FindFirstChildOfClass("Humanoid")
-        if humanoid then
-            humanoid:EquipTool(ferramenta)
-            mensagem.Text = "MANTA EQUIPADA!"
-        end
+    if puloAtivo then
+        pulo.Text = "PULO INFINITO: ON"
+        pulo.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
+        mensagem.Text = "PULO INFINITO ATIVADO!"
     else
-        mensagem.Text = "MANTA NAO ENCONTRADA"
+        pulo.Text = "PULO INFINITO: OFF"
+        pulo.BackgroundColor3 = Color3.fromRGB(120, 0, 0)
+        mensagem.Text = "PULO INFINITO DESATIVADO!"
+    end
+end)
+
+UserInputService.JumpRequest:Connect(function()
+    if puloAtivo then
+        local personagem = player.Character
+        local humanoid = personagem and personagem:FindFirstChildOfClass("Humanoid")
+
+        if humanoid then
+            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
     end
 end)
 
@@ -147,7 +140,6 @@ minhaBase.MouseButton1Click:Connect(function()
     mensagem.Text = "PLACA NAO ENCONTRADA"
 end)
 
--- FECHAR MENU
 fechar.MouseButton1Click:Connect(function()
     marcador:Destroy()
     gui:Destroy()
