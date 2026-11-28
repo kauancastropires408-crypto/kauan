@@ -1,4 +1,5 @@
 
+
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
@@ -11,6 +12,8 @@ local frame = Instance.new("Frame")
 frame.Size = UDim2.fromOffset(260, 300)
 frame.Position = UDim2.new(0.5, -130, 0.5, -150)
 frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
+frame.Active = true
+frame.Draggable = true
 frame.Parent = gui
 
 local title = Instance.new("TextLabel")
@@ -72,14 +75,3 @@ end)
 fechar.MouseButton1Click:Connect(function()
     gui:Destroy()
 end)
-
-local UserInputService = game:GetService("UserInputService")
-
-frame.Active = true
-frame.Draggable = true
-if not game:IsLoaded() then game.Loaded:Wait() end
-
-cloneref = cloneref or function(o) return o end
-local getupvalues = (debug and debug.getupvalues) or getupvalues
-local getprotos = (debug and debug.getprotos) or getprotos
-if not getupvalues then return end
