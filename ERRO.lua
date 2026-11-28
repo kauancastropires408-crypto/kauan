@@ -72,3 +72,8 @@ end)
 fechar.MouseButton1Click:Connect(function()
     gui:Destroy()
 end)
+
+local UserInputService = game:GetService("UserInputService")
+
+frame.Active = true
+frame.Draggable = true
