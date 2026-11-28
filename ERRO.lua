@@ -8,8 +8,8 @@ gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.fromOffset(250, 230)
-frame.Position = UDim2.new(0.5, -125, 0.5, -115)
+frame.Size = UDim2.fromOffset(260, 300)
+frame.Position = UDim2.new(0.5, -130, 0.5, -150)
 frame.BackgroundColor3 = Color3.fromRGB(20, 20, 20)
 frame.Parent = gui
 
@@ -23,7 +23,7 @@ title.Parent = frame
 
 local function criarBotao(nome, y)
     local b = Instance.new("TextButton")
-    b.Size = UDim2.new(0.9, 0, 0, 35)
+    b.Size = UDim2.new(0.9, 0, 0, 32)
     b.Position = UDim2.new(0.05, 0, 0, y)
     b.BackgroundColor3 = Color3.fromRGB(65, 20, 20)
     b.TextColor3 = Color3.new(1, 1, 1)
@@ -33,78 +33,43 @@ local function criarBotao(nome, y)
     return b
 end
 
-local minhaBase = criarBotao("MINHA BASE", 55)
-local fechar = criarBotao("FECHAR MENU", 100)
+local minhaBase = criarBotao("MINHA BASE", 50)
+local aumentar = criarBotao("+ AUMENTAR", 90)
+local diminuir = criarBotao("- DIMINUIR", 130)
+local resetar = criarBotao("RESET", 170)
+local fechar = criarBotao("FECHAR MENU", 210)
 
 local mensagem = Instance.new("TextLabel")
-mensagem.Size = UDim2.new(1, -10, 0, 55)
-mensagem.Position = UDim2.new(0, 5, 0, 155)
+mensagem.Size = UDim2.new(1, -10, 0, 30)
+mensagem.Position = UDim2.new(0, 5, 0, 255)
 mensagem.BackgroundTransparency = 1
 mensagem.TextColor3 = Color3.new(1, 1, 1)
 mensagem.TextScaled = true
-mensagem.Text = "Localizador pronto"
+mensagem.Text = "Velocidade: 16"
 mensagem.Parent = frame
 
-local marcador = Instance.new("BillboardGui")
-marcador.Name = "MarcadorBase"
-marcador.Size = UDim2.fromOffset(180, 50)
-marcador.StudsOffset = Vector3.new(0, 5, 0)
-marcador.AlwaysOnTop = true
+local velocidade = 16
 
-local texto = Instance.new("TextLabel")
-texto.Size = UDim2.fromScale(1, 1)
-texto.BackgroundTransparency = 1
-texto.Text = "⬇ MINHA BASE"
-texto.TextColor3 = Color3.fromRGB(255, 50, 50)
-texto.TextScaled = true
-texto.Parent = marcador
+aumentar.MouseButton1Click:Connect(function()
+    velocidade = math.min(velocidade + 2, 100)
+    mensagem.Text = "Velocidade: " .. velocidade
+end)
+
+diminuir.MouseButton1Click:Connect(function()
+    velocidade = math.max(velocidade - 2, 0)
+    mensagem.Text = "Velocidade: " .. velocidade
+end)
+
+resetar.MouseButton1Click:Connect(function()
+    velocidade = 16
+    mensagem.Text = "Velocidade: 16"
+end)
 
 minhaBase.MouseButton1Click:Connect(function()
-    marcador.Parent = nil
-
-    for _, obj in ipairs(workspace:GetDescendants()) do
-        if obj:IsA("TextLabel") or obj:IsA("TextButton") then
-            if string.find(string.lower(obj.Text), "kzzin_xp", 1, true) then
-                local parte = obj:FindFirstAncestorWhichIsA("BasePart")
-
-                if parte then
-                    marcador.Adornee = parte
-                    marcador.Parent = player:WaitForChild("PlayerGui")
-                    mensagem.Text = "Placa encontrada!"
-                    return
-                end
-            end
-        end
-    end
-
-    mensagem.Text = "Placa nao encontrada."
+    mensagem.Text = "Sua base: kzzin_xp"
 end)
 
 fechar.MouseButton1Click:Connect(function()
     gui:Destroy()
-    marcador:Destroy()
-end)
-
-local velocidadeAtual = 16
-
-local infoVelocidade = Instance.new("TextLabel")
-infoVelocidade.Size = UDim2.new(0.9, 0, 0, 30)
-infoVelocidade.Position = UDim2.new(0.05, 0, 0, 125)
-infoVelocidade.BackgroundTransparency = 1
-infoVelocidade.TextColor3 = Color3.new(1, 1, 1)
-infoVelocidade.Text = "Velocidade: 16"
-infoVelocidade.Parent = frame
-
-local aumentar = criarBotao("+ AUMENTAR", 160)
-local diminuir = criarBotao("- DIMINUIR", 200)
-
-aumentar.MouseButton1Click:Connect(function()
-    velocidadeAtual = math.min(velocidadeAtual + 2, 100)
-    infoVelocidade.Text = "Velocidade: " .. velocidadeAtual
-end)
-
-diminuir.MouseButton1Click:Connect(function()
-    velocidadeAtual = math.max(velocidadeAtual - 2, 0)
-    infoVelocidade.Text = "Velocidade: " .. velocidadeAtual
 end)
 
