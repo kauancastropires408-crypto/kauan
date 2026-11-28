@@ -1,82 +1,75 @@
 
--- 亗 ERRO 亗
--- MENU VERMELHO E PRETO
-
 local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+
 local player = Players.LocalPlayer
 
 local gui = Instance.new("ScreenGui")
-gui.Name = "ERRO_MENU"
+gui.Name = "ERRO"
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.fromOffset(300, 270)
-frame.Position = UDim2.new(0.5, -150, 0.5, -135)
-frame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+frame.Size = UDim2.new(0, 220, 0, 180)
+frame.Position = UDim2.new(0.5, -110, 0.5, -90)
+frame.BackgroundColor3 = Color3.fromRGB(25, 25, 25)
 frame.Parent = gui
-frame.Active = true
-frame.Draggable = true
-
-Instance.new("UICorner", frame).CornerRadius =
-    UDim.new(0, 12)
-
-local stroke = Instance.new("UIStroke")
-stroke.Color = Color3.fromRGB(255, 0, 0)
-stroke.Thickness = 2
-stroke.Parent = frame
 
 local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 48)
-title.BackgroundColor3 = Color3.fromRGB(190, 0, 0)
+title.Size = UDim2.new(1, 0, 0, 40)
+title.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
 title.Text = "亗 ERRO 亗"
 title.TextColor3 = Color3.new(1, 1, 1)
-title.TextSize = 24
-title.Font = Enum.Font.GothamBold
+title.TextScaled = true
 title.Parent = frame
 
-Instance.new("UICorner", title)
-
-local function criarBotao(nome, posicao)
-    local b = Instance.new("TextButton")
-    b.Size = UDim2.new(0, 260, 0, 40)
-    b.Position = UDim2.fromOffset(20, posicao)
-    b.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
-    b.TextColor3 = Color3.new(1, 1, 1)
-    b.Text = nome
-    b.TextSize = 15
-    b.Font = Enum.Font.GothamBold
-    b.Parent = frame
-
-    Instance.new("UICorner", b)
-
-    return b
+local function criarBotao(nome, texto, posicao)
+    local botao = Instance.new("TextButton")
+    botao.Name = nome
+    botao.Size = UDim2.new(0.9, 0, 0, 35)
+    botao.Position = posicao
+    botao.BackgroundColor3 = Color3.fromRGB(55, 55, 55)
+    botao.TextColor3 = Color3.new(1, 1, 1)
+    botao.Text = texto
+    botao.TextScaled = true
+    botao.Parent = frame
+    return botao
 end
 
-local velocidade = criarBotao("VELOCIDADE: OFF", 60)
-local base = criarBotao("MINHA BASE", 110)
-local fechar = criarBotao("FECHAR MENU", 160)
+local velocidade = criarBotao(
+    "Velocidade",
+    "VELOCIDADE",
+    UDim2.new(0.05, 0, 0, 55)
+)
 
-local velocidadeAtiva = false
+local minhaBase = criarBotao(
+    "MinhaBase",
+    "MINHA BASE",
+    UDim2.new(0.05, 0, 0, 100)
+)
 
-velocidade.MouseButton1Click:Connect(function()
-    velocidadeAtiva = not velocidadeAtiva
-    velocidade.Text = velocidadeAtiva and
-        "VELOCIDADE: ON" or "VELOCIDADE: OFF"
+local fechar = criarBotao(
+    "Fechar",
+    "FECHAR MENU",
+    UDim2.new(0.05, 0, 0, 145)
+)
 
-    local humanoid = player.Character
-        and player.Character:FindFirstChildOfClass("Humanoid")
-
-    if humanoid then
-        humanoid.WalkSpeed = velocidadeAtiva and 24 or 16
-    end
+minhaBase.MouseButton1Click:Connect(function()
+    StarterGui:SetCore("SendNotification", {
+        Title = "亗 ERRO 亗",
+        Text = "Sua base: Base de kzzin_xp",
+        Duration = 5
+    })
 end)
 
-base.MouseButton1Click:Connect(function()
-    print("亗 ERRO 亗 - Base: Base de kzzin_xp")
+velocidade.MouseButton1Click:Connect(function()
+    StarterGui:SetCore("SendNotification", {
+        Title = "亗 ERRO 亗",
+        Text = "Botão de velocidade selecionado",
+        Duration = 3
+    })
 end)
 
 fechar.MouseButton1Click:Connect(function()
     gui:Destroy()
 end)
-
