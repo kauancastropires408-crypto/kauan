@@ -1,133 +1,111 @@
 
+-- 亗 ERRO 亗
+-- Menu visual para Roblox Studio
+
 local Players = game:GetService("Players")
+local UIS = game:GetService("UserInputService")
+
 local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local old = playerGui:FindFirstChild("ERRO_MENU")
+if old then
+    old:Destroy()
+end
 
 local gui = Instance.new("ScreenGui")
-gui.Name = "ERRO"
+gui.Name = "ERRO_MENU"
 gui.ResetOnSpawn = false
-gui.Parent = player:WaitForChild("PlayerGui")
+gui.Parent = playerGui
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.fromOffset(280, 410)
-frame.Position = UDim2.new(0.5, -140, 0.5, -205)
-frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
+frame.Size = UDim2.new(0, 260, 0, 330)
+frame.Position = UDim2.new(0.5, -130, 0.5, -165)
+frame.BackgroundColor3 = Color3.fromRGB(12, 12, 12)
+frame.BorderSizePixel = 0
 frame.Active = true
 frame.Draggable = true
 frame.Parent = gui
 
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 12)
+corner.Parent = frame
+
+local stroke = Instance.new("UIStroke")
+stroke.Color = Color3.fromRGB(255, 0, 0)
+stroke.Thickness = 2
+stroke.Parent = frame
+
 local title = Instance.new("TextLabel")
-title.Size = UDim2.new(1, 0, 0, 50)
-title.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
+title.Size = UDim2.new(1, 0, 0, 55)
+title.BackgroundTransparency = 1
 title.Text = "亗 ERRO 亗"
-title.TextColor3 = Color3.new(1, 1, 1)
-title.TextSize = 32
+title.TextColor3 = Color3.fromRGB(255, 0, 0)
+title.TextSize = 30
 title.Font = Enum.Font.GothamBold
 title.Parent = frame
 
-local function criarBotao(nome, y)
-    local b = Instance.new("TextButton")
-    b.Size = UDim2.new(0.9, 0, 0, 35)
-    b.Position = UDim2.new(0.05, 0, 0, y)
-    b.BackgroundColor3 = Color3.fromRGB(120, 0, 0)
-    b.TextColor3 = Color3.new(1, 1, 1)
-    b.TextScaled = true
-    b.Font = Enum.Font.GothamBold
-    b.Text = nome
-    b.Parent = frame
-    return b
+local function criarBotao(nome, posicao, funcao)
+    local botao = Instance.new("TextButton")
+    botao.Size = UDim2.new(0, 220, 0, 38)
+    botao.Position = UDim2.new(0, 20, 0, posicao)
+    botao.BackgroundColor3 = Color3.fromRGB(35, 0, 0)
+    botao.TextColor3 = Color3.fromRGB(255, 255, 255)
+    botao.Text = nome
+    botao.TextSize = 15
+    botao.Font = Enum.Font.GothamBold
+    botao.Parent = frame
+
+    local arredondado = Instance.new("UICorner")
+    arredondado.CornerRadius = UDim.new(0, 7)
+    arredondado.Parent = botao
+
+    local contorno = Instance.new("UIStroke")
+    contorno.Color = Color3.fromRGB(255, 0, 0)
+    contorno.Thickness = 1
+    contorno.Parent = botao
+
+    botao.MouseButton1Click:Connect(funcao)
+    return botao
 end
 
-local minhaBase = criarBotao("MINHA BASE", 60)
-local proteger = criarBotao("PROTEGER BASE", 105)
-local pulo = criarBotao("PULO INFINITO: OFF", 150)
-local aumentar = criarBotao("+ AUMENTAR", 195)
-local diminuir = criarBotao("- DIMINUIR", 240)
-local resetar = criarBotao("RESET", 285)
-local fechar = criarBotao("FECHAR MENU", 330)
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, -20, 0, 25)
+status.Position = UDim2.new(0, 10, 0, 285)
+status.BackgroundTransparency = 1
+status.Text = "亗 MENU CARREGADO"
+status.TextColor3 = Color3.fromRGB(255, 70, 70)
+status.TextSize = 12
+status.Font = Enum.Font.GothamBold
+status.Parent = frame
 
-local mensagem = Instance.new("TextLabel")
-mensagem.Size = UDim2.new(1, -10, 0, 30)
-mensagem.Position = UDim2.new(0, 5, 0, 370)
-mensagem.BackgroundTransparency = 1
-mensagem.TextColor3 = Color3.fromRGB(255, 50, 50)
-mensagem.TextSize = 16
-mensagem.Font = Enum.Font.GothamBold
-mensagem.Text = "亗 ERRO 亗 ATIVO"
-mensagem.Parent = frame
-
--- CONTADOR DE VELOCIDADE
-local velocidade = 16
-
-aumentar.MouseButton1Click:Connect(function()
-    velocidade = math.min(velocidade + 2, 100)
-    mensagem.Text = "Velocidade: " .. velocidade
+criarBotao("MINHA BASE", 65, function()
+    status.Text = "BASE: kzzin_xp"
 end)
 
-diminuir.MouseButton1Click:Connect(function()
-    velocidade = math.max(velocidade - 2, 0)
-    mensagem.Text = "Velocidade: " .. velocidade
+criarBotao("CONFIGURACOES", 110, function()
+    status.Text = "CONFIGURACOES ABERTAS"
 end)
 
-resetar.MouseButton1Click:Connect(function()
-    velocidade = 16
-    mensagem.Text = "Velocidade: 16"
+criarBotao("EFEITOS VISUAIS", 155, function()
+    status.Text = "EFEITOS VISUAIS"
 end)
 
--- PROTEGER BASE
-proteger.MouseButton1Click:Connect(function()
-    mensagem.Text = "CONFIRA A PROTECAO DA BASE!"
+criarBotao("REDEFINIR MENU", 200, function()
+    status.Text = "MENU REINICIADO"
 end)
 
--- PULO INFINITO: DESATIVADO
-local puloAtivo = false
-
-pulo.MouseButton1Click:Connect(function()
-    mensagem.Text = "USE O PULO NORMAL DO JOGO"
-    puloAtivo = false
-    pulo.Text = "PULO INFINITO: OFF"
+criarBotao("FECHAR MENU", 245, function()
+    gui.Enabled = false
 end)
 
--- MARCADOR DA BASE
-local marcador = Instance.new("BillboardGui")
-marcador.Name = "MarcadorBase"
-marcador.Size = UDim2.fromOffset(240, 65)
-marcador.StudsOffset = Vector3.new(0, 7, 0)
-marcador.AlwaysOnTop = true
+-- Tecla INSERT para abrir e fechar
+UIS.InputBegan:Connect(function(input, processado)
+    if processado then return end
 
-local texto = Instance.new("TextLabel")
-texto.Size = UDim2.fromScale(1, 1)
-texto.BackgroundTransparency = 1
-texto.Text = "⬇ MINHA BASE"
-texto.TextColor3 = Color3.fromRGB(255, 0, 0)
-texto.TextStrokeTransparency = 0
-texto.TextScaled = true
-texto.Font = Enum.Font.GothamBlack
-texto.Parent = marcador
-
-minhaBase.MouseButton1Click:Connect(function()
-    marcador.Parent = nil
-
-    for _, obj in ipairs(workspace:GetDescendants()) do
-        if obj:IsA("TextLabel") or obj:IsA("TextButton") then
-            if string.find(string.lower(obj.Text), "kzzin_xp", 1, true) then
-                local parte = obj:FindFirstAncestorWhichIsA("BasePart")
-
-                if parte then
-                    marcador.Adornee = parte
-                    marcador.Parent = player:WaitForChild("PlayerGui")
-                    mensagem.Text = "BASE ENCONTRADA!"
-                    return
-                end
-            end
-        end
+    if input.KeyCode == Enum.KeyCode.Insert then
+        gui.Enabled = not gui.Enabled
     end
-
-    mensagem.Text = "PLACA NAO ENCONTRADA"
 end)
 
--- FECHAR MENU
-fechar.MouseButton1Click:Connect(function()
-    marcador:Destroy()
-    gui:Destroy()
-end)
-
+print("亗 ERRO 亗 carregado!")
