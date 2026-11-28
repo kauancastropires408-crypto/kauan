@@ -1,5 +1,4 @@
 
-
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
@@ -39,7 +38,7 @@ local function criarBotao(nome, y)
 end
 
 local minhaBase = criarBotao("MINHA BASE", 60)
-local capa = criarBotao("ATIVAR CAPA", 105)
+local capa = criarBotao("MANTA DE INVISIBILIDADE", 105)
 local aumentar = criarBotao("+ AUMENTAR", 150)
 local diminuir = criarBotao("- DIMINUIR", 195)
 local resetar = criarBotao("RESET", 240)
@@ -55,7 +54,7 @@ mensagem.Font = Enum.Font.GothamBold
 mensagem.Text = "Velocidade: 16"
 mensagem.Parent = frame
 
--- CONTADOR DE VELOCIDADE
+-- VELOCIDADE: INDICADOR
 local velocidade = 16
 
 aumentar.MouseButton1Click:Connect(function()
@@ -73,17 +72,16 @@ resetar.MouseButton1Click:Connect(function()
     mensagem.Text = "Velocidade: 16"
 end)
 
--- ATIVAR CAPA
+-- MANTA DE INVISIBILIDADE
 capa.MouseButton1Click:Connect(function()
     local mochila = player:FindFirstChildOfClass("Backpack")
     local personagem = player.Character
-
-    local ferramenta = nil
+    local ferramenta
 
     if mochila then
         for _, item in ipairs(mochila:GetChildren()) do
             if item:IsA("Tool") and
-                string.find(string.lower(item.Name), "capa de invisibilidade", 1, true) then
+                string.find(string.lower(item.Name), "manta de invisibilidade", 1, true) then
                 ferramenta = item
                 break
             end
@@ -93,7 +91,7 @@ capa.MouseButton1Click:Connect(function()
     if not ferramenta and personagem then
         for _, item in ipairs(personagem:GetChildren()) do
             if item:IsA("Tool") and
-                string.find(string.lower(item.Name), ""manta de invisibilidade"", 1, true) then
+                string.find(string.lower(item.Name), "manta de invisibilidade", 1, true) then
                 ferramenta = item
                 break
             end
@@ -102,13 +100,12 @@ capa.MouseButton1Click:Connect(function()
 
     if ferramenta and personagem then
         local humanoid = personagem:FindFirstChildOfClass("Humanoid")
-
         if humanoid then
             humanoid:EquipTool(ferramenta)
-            mensagem.Text = "CAPA EQUIPADA!"
+            mensagem.Text = "MANTA EQUIPADA!"
         end
     else
-        mensagem.Text = "CAPA NAO ENCONTRADA"
+        mensagem.Text = "MANTA NAO ENCONTRADA"
     end
 end)
 
