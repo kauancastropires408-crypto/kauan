@@ -1,9 +1,8 @@
 
 local Players = game:GetService("Players")
-local UserInputService = game:GetService("UserInputService")
-
 local player = Players.LocalPlayer
 
+-- GUI PRINCIPAL
 local gui = Instance.new("ScreenGui")
 gui.Name = "ERRO"
 gui.ResetOnSpawn = false
@@ -17,15 +16,17 @@ frame.Active = true
 frame.Draggable = true
 frame.Parent = gui
 
+-- TITULO
 local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0, 50)
 title.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
 title.Text = "亗 ERRO 亗"
-title.TextColor3 = Color3.new(1, 1, 1)
+title.TextColor3 = Color3.fromRGB(255, 255, 255)
 title.TextSize = 32
 title.Font = Enum.Font.GothamBold
 title.Parent = frame
 
+-- CRIAR BOTOES
 local function criarBotao(nome, y)
     local b = Instance.new("TextButton")
     b.Size = UDim2.new(0.9, 0, 0, 35)
@@ -46,6 +47,7 @@ local diminuir = criarBotao("- DIMINUIR", 195)
 local resetar = criarBotao("RESET", 240)
 local fechar = criarBotao("FECHAR MENU", 285)
 
+-- MENSAGEM
 local mensagem = Instance.new("TextLabel")
 mensagem.Size = UDim2.new(1, -10, 0, 30)
 mensagem.Position = UDim2.new(0, 5, 0, 325)
@@ -56,7 +58,7 @@ mensagem.Font = Enum.Font.GothamBold
 mensagem.Text = "Velocidade: 16"
 mensagem.Parent = frame
 
--- VELOCIDADE: INDICADOR
+-- CONTADOR DE VELOCIDADE
 local velocidade = 16
 
 aumentar.MouseButton1Click:Connect(function()
@@ -74,32 +76,11 @@ resetar.MouseButton1Click:Connect(function()
     mensagem.Text = "Velocidade: 16"
 end)
 
--- PULO INFINITO
-local puloAtivo = false
+-- PULO INFINITO DESATIVADO
+pulo.BackgroundColor3 = Color3.fromRGB(80, 0, 0)
 
 pulo.MouseButton1Click:Connect(function()
-    puloAtivo = not puloAtivo
-
-    if puloAtivo then
-        pulo.Text = "PULO INFINITO: ON"
-        pulo.BackgroundColor3 = Color3.fromRGB(200, 0, 0)
-        mensagem.Text = "PULO INFINITO ATIVADO!"
-    else
-        pulo.Text = "PULO INFINITO: OFF"
-        pulo.BackgroundColor3 = Color3.fromRGB(120, 0, 0)
-        mensagem.Text = "PULO INFINITO DESATIVADO!"
-    end
-end)
-
-UserInputService.JumpRequest:Connect(function()
-    if puloAtivo then
-        local personagem = player.Character
-        local humanoid = personagem and personagem:FindFirstChildOfClass("Humanoid")
-
-        if humanoid then
-            humanoid:ChangeState(Enum.HumanoidStateType.Jumping)
-        end
-    end
+    mensagem.Text = "PULO DESATIVADO POR SEGURANCA"
 end)
 
 -- MARCADOR DA BASE
@@ -140,7 +121,9 @@ minhaBase.MouseButton1Click:Connect(function()
     mensagem.Text = "PLACA NAO ENCONTRADA"
 end)
 
+-- FECHAR MENU
 fechar.MouseButton1Click:Connect(function()
     marcador:Destroy()
     gui:Destroy()
 end)
+
