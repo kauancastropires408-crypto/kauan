@@ -2,31 +2,28 @@
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
--- GUI PRINCIPAL
 local gui = Instance.new("ScreenGui")
 gui.Name = "ERRO"
 gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.fromOffset(280, 365)
-frame.Position = UDim2.new(0.5, -140, 0.5, -182)
+frame.Size = UDim2.fromOffset(280, 410)
+frame.Position = UDim2.new(0.5, -140, 0.5, -205)
 frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
 frame.Active = true
 frame.Draggable = true
 frame.Parent = gui
 
--- TITULO
 local title = Instance.new("TextLabel")
 title.Size = UDim2.new(1, 0, 0, 50)
 title.BackgroundColor3 = Color3.fromRGB(170, 0, 0)
 title.Text = "亗 ERRO 亗"
-title.TextColor3 = Color3.fromRGB(255, 255, 255)
+title.TextColor3 = Color3.new(1, 1, 1)
 title.TextSize = 32
 title.Font = Enum.Font.GothamBold
 title.Parent = frame
 
--- CRIAR BOTOES
 local function criarBotao(nome, y)
     local b = Instance.new("TextButton")
     b.Size = UDim2.new(0.9, 0, 0, 35)
@@ -41,21 +38,21 @@ local function criarBotao(nome, y)
 end
 
 local minhaBase = criarBotao("MINHA BASE", 60)
-local pulo = criarBotao("PULO INFINITO: OFF", 105)
-local aumentar = criarBotao("+ AUMENTAR", 150)
-local diminuir = criarBotao("- DIMINUIR", 195)
-local resetar = criarBotao("RESET", 240)
-local fechar = criarBotao("FECHAR MENU", 285)
+local proteger = criarBotao("PROTEGER BASE", 105)
+local pulo = criarBotao("PULO INFINITO: OFF", 150)
+local aumentar = criarBotao("+ AUMENTAR", 195)
+local diminuir = criarBotao("- DIMINUIR", 240)
+local resetar = criarBotao("RESET", 285)
+local fechar = criarBotao("FECHAR MENU", 330)
 
--- MENSAGEM
 local mensagem = Instance.new("TextLabel")
 mensagem.Size = UDim2.new(1, -10, 0, 30)
-mensagem.Position = UDim2.new(0, 5, 0, 325)
+mensagem.Position = UDim2.new(0, 5, 0, 370)
 mensagem.BackgroundTransparency = 1
 mensagem.TextColor3 = Color3.fromRGB(255, 50, 50)
-mensagem.TextSize = 17
+mensagem.TextSize = 16
 mensagem.Font = Enum.Font.GothamBold
-mensagem.Text = "Velocidade: 16"
+mensagem.Text = "亗 ERRO 亗 ATIVO"
 mensagem.Parent = frame
 
 -- CONTADOR DE VELOCIDADE
@@ -76,11 +73,18 @@ resetar.MouseButton1Click:Connect(function()
     mensagem.Text = "Velocidade: 16"
 end)
 
--- PULO INFINITO DESATIVADO
-pulo.BackgroundColor3 = Color3.fromRGB(80, 0, 0)
+-- PROTEGER BASE
+proteger.MouseButton1Click:Connect(function()
+    mensagem.Text = "CONFIRA A PROTECAO DA BASE!"
+end)
+
+-- PULO INFINITO: DESATIVADO
+local puloAtivo = false
 
 pulo.MouseButton1Click:Connect(function()
-    mensagem.Text = "PULO DESATIVADO POR SEGURANCA"
+    mensagem.Text = "USE O PULO NORMAL DO JOGO"
+    puloAtivo = false
+    pulo.Text = "PULO INFINITO: OFF"
 end)
 
 -- MARCADOR DA BASE
