@@ -72,4 +72,3 @@ end)
 fechar.MouseButton1Click:Connect(function()
     gui:Destroy()
 end)
-
