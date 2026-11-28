@@ -1,4 +1,5 @@
 
+
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
@@ -8,8 +9,8 @@ gui.ResetOnSpawn = false
 gui.Parent = player:WaitForChild("PlayerGui")
 
 local frame = Instance.new("Frame")
-frame.Size = UDim2.fromOffset(280, 320)
-frame.Position = UDim2.new(0.5, -140, 0.5, -160)
+frame.Size = UDim2.fromOffset(280, 365)
+frame.Position = UDim2.new(0.5, -140, 0.5, -182)
 frame.BackgroundColor3 = Color3.fromRGB(15, 15, 15)
 frame.Active = true
 frame.Draggable = true
@@ -38,21 +39,23 @@ local function criarBotao(nome, y)
 end
 
 local minhaBase = criarBotao("MINHA BASE", 60)
-local aumentar = criarBotao("+ AUMENTAR", 105)
-local diminuir = criarBotao("- DIMINUIR", 150)
-local resetar = criarBotao("RESET", 195)
-local fechar = criarBotao("FECHAR MENU", 240)
+local capa = criarBotao("ATIVAR CAPA", 105)
+local aumentar = criarBotao("+ AUMENTAR", 150)
+local diminuir = criarBotao("- DIMINUIR", 195)
+local resetar = criarBotao("RESET", 240)
+local fechar = criarBotao("FECHAR MENU", 285)
 
 local mensagem = Instance.new("TextLabel")
 mensagem.Size = UDim2.new(1, -10, 0, 30)
-mensagem.Position = UDim2.new(0, 5, 0, 285)
+mensagem.Position = UDim2.new(0, 5, 0, 325)
 mensagem.BackgroundTransparency = 1
 mensagem.TextColor3 = Color3.fromRGB(255, 50, 50)
-mensagem.TextSize = 18
+mensagem.TextSize = 17
 mensagem.Font = Enum.Font.GothamBold
 mensagem.Text = "Velocidade: 16"
 mensagem.Parent = frame
 
+-- CONTADOR DE VELOCIDADE
 local velocidade = 16
 
 aumentar.MouseButton1Click:Connect(function()
@@ -70,6 +73,46 @@ resetar.MouseButton1Click:Connect(function()
     mensagem.Text = "Velocidade: 16"
 end)
 
+-- ATIVAR CAPA
+capa.MouseButton1Click:Connect(function()
+    local mochila = player:FindFirstChildOfClass("Backpack")
+    local personagem = player.Character
+
+    local ferramenta = nil
+
+    if mochila then
+        for _, item in ipairs(mochila:GetChildren()) do
+            if item:IsA("Tool") and
+                string.find(string.lower(item.Name), "capa de invisibilidade", 1, true) then
+                ferramenta = item
+                break
+            end
+        end
+    end
+
+    if not ferramenta and personagem then
+        for _, item in ipairs(personagem:GetChildren()) do
+            if item:IsA("Tool") and
+                string.find(string.lower(item.Name), "capa de invisibilidade", 1, true) then
+                ferramenta = item
+                break
+            end
+        end
+    end
+
+    if ferramenta and personagem then
+        local humanoid = personagem:FindFirstChildOfClass("Humanoid")
+
+        if humanoid then
+            humanoid:EquipTool(ferramenta)
+            mensagem.Text = "CAPA EQUIPADA!"
+        end
+    else
+        mensagem.Text = "CAPA NAO ENCONTRADA"
+    end
+end)
+
+-- MARCADOR DA BASE
 local marcador = Instance.new("BillboardGui")
 marcador.Name = "MarcadorBase"
 marcador.Size = UDim2.fromOffset(240, 65)
@@ -107,6 +150,7 @@ minhaBase.MouseButton1Click:Connect(function()
     mensagem.Text = "PLACA NAO ENCONTRADA"
 end)
 
+-- FECHAR MENU
 fechar.MouseButton1Click:Connect(function()
     marcador:Destroy()
     gui:Destroy()
